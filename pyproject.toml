@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "egobrain-mini"
+version = "0.1.0"
+description = "Official toolkit for the EgoBrain dataset: load and align EgoBrain-Mini (egocentric video, EEG, IMU, audio)"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = ["numpy>=1.20", "pandas>=1.3", "pyarrow>=6.0"]
+
+[project.optional-dependencies]
+video = ["opencv-python>=4.5"]
+download = ["huggingface_hub"]
+
+[project.urls]
+Homepage = "https://lin-nie.github.io/EgoBrain/"
+Dataset = "https://huggingface.co/datasets/ut-vision/EgoBrain-Mini"
+
+[tool.setuptools]
+packages = ["egobrain_mini"]
+
+[tool.setuptools.package-data]
+egobrain_mini = ["splits/*.json"]

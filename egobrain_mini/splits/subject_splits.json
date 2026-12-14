@@ -1,0 +1,117 @@
+{
+  "unit": "subject: every segment of a subject is on the same side",
+  "default": "cross_scene",
+  "splits": {
+    "cross_scene": {
+      "description": "Cross-subject & cross-scene: the 34 subjects recorded in one environment are train, and the 6 recorded in a different environment are test.",
+      "notes": [
+        "All 20 subjects whose IMU logged at ~10 Hz (P0002-P0021) are in train; every test subject logged at ~200 Hz.",
+        "Test includes three of the six subjects with one slow IMU unit (P0035, P0037, P0039)."
+      ],
+      "train": [
+        "P0001",
+        "P0002",
+        "P0003",
+        "P0004",
+        "P0005",
+        "P0006",
+        "P0007",
+        "P0008",
+        "P0009",
+        "P0010",
+        "P0011",
+        "P0012",
+        "P0013",
+        "P0014",
+        "P0015",
+        "P0016",
+        "P0017",
+        "P0018",
+        "P0019",
+        "P0020",
+        "P0021",
+        "P0022",
+        "P0023",
+        "P0024",
+        "P0025",
+        "P0026",
+        "P0027",
+        "P0028",
+        "P0029",
+        "P0030",
+        "P0031",
+        "P0032",
+        "P0033",
+        "P0034"
+      ],
+      "test": [
+        "P0035",
+        "P0036",
+        "P0037",
+        "P0038",
+        "P0039",
+        "P0040"
+      ]
+    },
+    "5fold": {
+      "description": "5-fold cross-subject: fold k is test and the other four folds are train. 8 subjects per fold, 4 from each IMU-rate group.",
+      "rule": "Within each cohort (P0002-P0021 at ~10 Hz; P0001 and P0022-P0040 at ~200 Hz), sorted by subject ID, subject i goes to fold i mod 5. Deterministic, no random seed.",
+      "notes": [
+        "The two subjects with large EEG-flagged spans (P0008, P0020) land in different folds (1 and 3).",
+        "The six subjects with one slow IMU unit are spread at most two per fold."
+      ],
+      "folds": [
+        [
+          "P0001",
+          "P0002",
+          "P0007",
+          "P0012",
+          "P0017",
+          "P0026",
+          "P0031",
+          "P0036"
+        ],
+        [
+          "P0003",
+          "P0008",
+          "P0013",
+          "P0018",
+          "P0022",
+          "P0027",
+          "P0032",
+          "P0037"
+        ],
+        [
+          "P0004",
+          "P0009",
+          "P0014",
+          "P0019",
+          "P0023",
+          "P0028",
+          "P0033",
+          "P0038"
+        ],
+        [
+          "P0005",
+          "P0010",
+          "P0015",
+          "P0020",
+          "P0024",
+          "P0029",
+          "P0034",
+          "P0039"
+        ],
+        [
+          "P0006",
+          "P0011",
+          "P0016",
+          "P0021",
+          "P0025",
+          "P0030",
+          "P0035",
+          "P0040"
+        ]
+      ]
+    }
+  }
+}
